@@ -1,0 +1,28 @@
+body {
+    background-color: lightblue ;
+}
+
+#page-title {
+    color: indigo ;
+}
+
+.form-label {
+    width: 300px ;
+    height: 35px ;
+    padding: 5px ;
+    display: block;
+    font-weight: bold ;
+    font-family: Arial, sans-serif ;
+    color: darkblue ;
+    margin-bottom: 10px ;
+    margin-top: 20px ;
+}
+
+button {
+    font-weight: bold ;
+    color: red ;
+    background-color: yellow ;
+    padding:10px;
+    display: block;
+    margin-top: 20px ;
+}
