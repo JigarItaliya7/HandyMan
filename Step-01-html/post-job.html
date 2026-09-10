@@ -7,10 +7,11 @@
     </head>
 
     <body>
-        <h1 id="page-title">Post a Job</h1>
+        <h1 id="page-title">POST A JOB</h1>
         <form>
             <label for="service" class="form-label">Select a service:</label>
-            <select id="service" name="service" required>
+            <select id="service" name="service" class="form-field" required>
+                <option value="">--Please choose an option--</option>
                 <option value="plumbing">Plumbing</option>
                 <option value="electrical">Electrical</option>
                 <option value="carpentry">Carpentry</option>
@@ -21,23 +22,24 @@
             </select>
 
             <label for="job-title" class="form-label">Job title:</label>
-            <input type="text" id="job-title" name="job-title" required />
+            <input type="text" id="job-title" name="job-title" class="form-field" required />
 
             <label for="job-description" class="form-label">Job description:</label>
-            <textarea id="job-description" name="job-description" required></textarea>
+            <textarea id="job-description" name="job-description" class="form-field description-field" required></textarea>
 
             <label for="zip-code" class="form-label">Zip Code:</label>
-            <input type="text" id="zip-code" name="zip-code" required />
+            <input type="text" id="zip-code" name="zip-code" class="form-field" required />
 
             <label for="preferred-date" class="form-label">Preferred date:</label>
-            <input type="date" id="preferred-date" name="preferred-date" required />
+            <input type="date" id="preferred-date" name="preferred-date" class="form-field" required />
 
             <button>Post Job</button>
 
         
                 
         </form>
-
+        <p id="result"></p>
+    <script src="../JS/script.js"></script>
     </body>
 
 </html>
