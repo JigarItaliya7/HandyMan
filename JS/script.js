@@ -9,14 +9,84 @@ let result = document.getElementById("result");
 
 title.textContent = "Find a Handyman";
 
-function showError() {
-
+function showError(field,message) {
+    field.classList.remove("valid");
+    field.classList.add("error");
+    result.textContent = message;
 }
+
+function showValid(field) {
+    field.classList.remove("error");
+    field.classList.add("valid");
+}
+
+function isValidZip(zip) {
+     return zip.trim().length === 5 && !isNaN(zip.trim());
+}
+
+function isValidLength(text, minimumLength, maximumLength) {
+    return text.trim().length >= minimumLength && text.trim().length <= maximumLength;
+}
+
+let today = new Date();
+today.setHours(0, 0, 0, 0);
+
+service.addEventListener("change", function() {
+    if (service.value === "") {
+        showError(service, "Please select a service.");
+    } else {
+        showValid(service);
+    }
+});
+
+jobTitle.addEventListener("input", function() {
+    if (!isValidLength(jobTitle.value, 3, 50)) {
+        showError(jobTitle, "Job title must be between 3 and 50 characters long.");
+    } else {
+        showValid(jobTitle);
+        console.log("Job Title is valid.");
+    }
+});
+
+description.addEventListener("input", function() {
+    if (!isValidLength(description.value, 10, 200)) {
+        showError(description, "Description must be between 10 and 200 characters long.");
+    } else {
+        showValid(description);
+        console.log("Description is valid.");
+    }
+});
+
+zipCode.addEventListener("input", function() {
+    if (!isValidZip(zipCode.value) && zipCode.value.trim() !== "") {
+        showError(zipCode, "ZIP code must be a 5-digit number.");   
+    } else if (isValidZip(zipCode.value)) {
+        showValid(zipCode);
+        console.log("ZIP Code is valid.");
+    }   
+});
+
+preferredDate.addEventListener("input", function() {
+    if (preferredDate.value === "") {
+        showError(preferredDate, "Please select a preferred date.");
+    }
+    else {
+        let selectedDate = new Date(preferredDate.value);
+        if (selectedDate < today) {
+            showError(preferredDate, "Please select a future date.");
+            return;
+        }
+        else {
+            showValid(preferredDate);
+            console.log("Preferred Date is valid.");
+        }
+    }
+});
+
 
 button.addEventListener("click", function(event) {
     event.preventDefault();
-    let today = new Date();
-    today.setHours(0, 0, 0, 0);
+    let formIsValid = true;
     console.log("Job Title:", jobTitle.value);
     console.log("Job Description:", description.value);
     console.log("Zip Code:", zipCode.value);
@@ -24,63 +94,54 @@ button.addEventListener("click", function(event) {
     console.log("Preferred Date:", preferredDate.value);
 
     if (service.value === "") {
-        service.classList.add("error");
-        result.textContent = "Please select a service.";
-        return;
+        showError(service, "Please select a service.");
+        formIsValid = false;
     } else {
-        service.classList.remove("error");
-        service.classList.add("valid");
-        console.log("Service is valid.");
+        showValid(service);
     }
 
-    if (jobTitle.value === "") {
-        jobTitle.classList.add("error");
-        result.textContent = "Please enter a job title.";
-        return;
+    if (!isValidLength(jobTitle.value, 3, 50)) {
+        showError(jobTitle, "Job title must be between 3 and 50 characters long.");
+        formIsValid = false;
     } else {
-        jobTitle.classList.remove("error");
-        jobTitle.classList.add("valid");
+        showValid(jobTitle);
         console.log("Job Title is valid.");
     }
 
-    if (description.value === "") {
-        description.classList.add("error");
-        result.textContent = "Please enter a job description.";
-        return;
+    if (!isValidLength(description.value, 10, 200)) {
+        showError(description, "Description must be between 10 and 200 characters long.");
+        formIsValid = false;
     } else {
-        description.classList.remove("error");
-        description.classList.add("valid");
-        console.log("Job Description is valid.");
+        showValid(description);
+        console.log("Description is valid.");
     }
 
-    if (zipCode.value.trim().length !== 5 || isNaN(zipCode.value.trim())) {
-        zipCode.classList.add("error");
-        result.textContent = "ZIP Code must be 5 digits.";
-        return;
+    if (!isValidZip(zipCode.value)) {
+        showError(zipCode, "ZIP code must be a 5-digit number.");
+        formIsValid = false;
     } else {
-        zipCode.classList.remove("error");
-        zipCode.classList.add("valid");
-        console.log("Zip Code is valid.");
+        showValid(zipCode);
+        console.log("ZIP Code is valid.");
     }
-
 
     if (preferredDate.value === "") {
-        preferredDate.classList.add("error");
-        result.textContent = "Please select a preferred date.";
-        return;
+        showError(preferredDate, "Please select a preferred date.");
+        formIsValid = false;
     } else {
-        preferredDate.classList.remove("error");
-        preferredDate.classList.add("valid");
-        console.log("Preferred Date is valid.");
+        let selectedDate = new Date(preferredDate.value);
+
+        if (selectedDate < today) {
+            showError(preferredDate, "Please select a future date.");
+            formIsValid = false;
+        } else {
+            showValid(preferredDate);
+            console.log("Preferred Date is valid.");
+        }
     }
-    let selectedDate = new Date(preferredDate.value);
-    if (selectedDate < today) {
-        preferredDate.classList.remove("valid");
-        preferredDate.classList.add("error");
-        result.textContent = "Please select a future date.";
+
+    if (!formIsValid) {
         return;
-    }   
-    
+    }
 
     console.log("Post Job button clicked!");
     result.innerHTML =
@@ -90,10 +151,5 @@ button.addEventListener("click", function(event) {
     "<p>Description: " + description.value + "</p>" +
     "<p>ZIP Code: " + zipCode.value + "</p>" +
     "<p>Preferred Date: " + preferredDate.value + "</p>";
-    console.log("Service is valid:", service.classList.contains("valid"));
-    console.log("Job Title is valid:", jobTitle.classList.contains("valid"));
-    console.log("Job Description is valid:", description.classList.contains("valid"));
-    console.log("Zip Code is valid:", zipCode.classList.contains("valid"));
-    console.log("Preferred Date is valid:", preferredDate.classList.contains("valid"));
 });
 
