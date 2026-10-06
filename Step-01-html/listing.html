@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Available Jobs</title>
+
+    <link rel="stylesheet" href="../CSS/Style.css">
+
+</head>
+
+
+<body>
+
+    <h1 id="page-title">
+        AVAILABLE JOBS
+    </h1>
+
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="search-input"
+            class="form-field"
+            placeholder="Search jobs..."
+        >
+
+
+        <select
+            id="service-filter"
+            class="form-field"
+        >
+
+            <option value="">
+                All Services
+            </option>
+
+            <option value="plumbing">
+                Plumbing
+            </option>
+
+            <option value="electrical">
+                Electrical
+            </option>
+
+            <option value="carpentry">
+                Carpentry
+            </option>
+
+            <option value="painting">
+                Painting
+            </option>
+
+            <option value="cleaning">
+                Cleaning
+            </option>
+
+            <option value="hvac">
+                HVAC
+            </option>
+
+            <option value="general-handyman">
+                General Handyman
+            </option>
+
+        </select>
+
+
+        <input
+            type="text"
+            id="zip-filter"
+            class="form-field"
+            placeholder="Filter by ZIP code"
+        >
+
+
+        <button id="clear-filters">
+            Clear Filters
+        </button>
+
+    </div>
+
+
+    <div id="job-list"></div>
+
+
+    <p id="no-jobs">
+        No jobs found.
+    </p>
+
+
+    <p>
+        <a href="post-job.html">
+            Post a New Job
+        </a>
+    </p>
+
+
+    <script src="../JS/script.js"></script>
+
+</body>
+
+</html>

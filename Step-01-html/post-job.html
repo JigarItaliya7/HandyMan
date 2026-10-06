@@ -1,45 +1,132 @@
 <!DOCTYPE html>
-
 <html>
-    <head>
-        <title>Post a Job</title>
-        <link rel="stylesheet" href="../CSS/Style.css">
-    </head>
 
-    <body>
-        <h1 id="page-title">POST A JOB</h1>
-        <form>
-            <label for="service" class="form-label">Select a service:</label>
-            <select id="service" name="service" class="form-field" required>
-                <option value="">--Please choose an option--</option>
-                <option value="plumbing">Plumbing</option>
-                <option value="electrical">Electrical</option>
-                <option value="carpentry">Carpentry</option>
-                <option value="painting">Painting</option>
-                <option value="cleaning">Cleaning</option>
-                <option value="hvac">HVAC</option>
-                <option value="general-handyman">General Handyman</option>
-            </select>
+<head>
+    <title>Post a Job</title>
+    <link rel="stylesheet" href="../CSS/Style.css">
+</head>
 
-            <label for="job-title" class="form-label">Job title:</label>
-            <input type="text" id="job-title" name="job-title" class="form-field" required />
+<body>
 
-            <label for="job-description" class="form-label">Job description:</label>
-            <textarea id="job-description" name="job-description" class="form-field description-field" required></textarea>
+    <h1 id="page-title">POST A JOB</h1>
 
-            <label for="zip-code" class="form-label">Zip Code:</label>
-            <input type="text" id="zip-code" name="zip-code" class="form-field" required />
+    <form id="job-form">
 
-            <label for="preferred-date" class="form-label">Preferred date:</label>
-            <input type="date" id="preferred-date" name="preferred-date" class="form-field" required />
+        <label for="service" class="form-label">
+            Select a service:
+        </label>
 
-            <button>Post Job</button>
+        <select id="service" name="service" class="form-field" required>
 
-        
-                
-        </form>
-        <p id="result"></p>
+            <option value="">
+                -- Select a service --
+            </option>
+
+            <option value="plumbing">
+                Plumbing
+            </option>
+
+            <option value="electrical">
+                Electrical
+            </option>
+
+            <option value="carpentry">
+                Carpentry
+            </option>
+
+            <option value="painting">
+                Painting
+            </option>
+
+            <option value="cleaning">
+                Cleaning
+            </option>
+
+            <option value="hvac">
+                HVAC
+            </option>
+
+            <option value="general-handyman">
+                General Handyman
+            </option>
+
+        </select>
+
+
+        <label for="job-title" class="form-label">
+            Job title:
+        </label>
+
+        <input
+            type="text"
+            id="job-title"
+            name="job-title"
+            class="form-field"
+            required
+        />
+
+
+        <label for="job-description" class="form-label">
+            Job description:
+        </label>
+
+        <textarea
+            id="job-description"
+            name="job-description"
+            class="form-field description-field"
+            required
+        ></textarea>
+
+        <p id="character-count">
+            0 / 200 characters
+        </p>
+
+
+        <label for="zip-code" class="form-label">
+            ZIP Code:
+        </label>
+
+        <input
+            type="text"
+            id="zip-code"
+            name="zip-code"
+            class="form-field"
+            required
+        />
+
+
+        <label for="preferred-date" class="form-label">
+            Preferred date:
+        </label>
+
+        <input
+            type="date"
+            id="preferred-date"
+            name="preferred-date"
+            class="form-field"
+            required
+        />
+
+
+        <button type="submit">
+            Post Job
+        </button>
+
+    </form>
+
+
+    <div id="result"></div>
+
+
+    <p>
+        <a href="listing.html">
+            View Available Jobs
+        </a>
+    </p>
+
+
     <script src="../JS/script.js"></script>
-    </body>
+
+</body>
 
 </html>
